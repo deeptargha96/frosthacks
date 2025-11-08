@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzLancing - Local Work Exchange</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="brand">
+                        <h1 class="logo"><img src="logo.svg" alt="" class="logo-mark">EzLancing</h1>
+                        <p class="tagline">Connect with Local Talent</p>
+                    </div>
+<div class="header-actions">
+                        <button class="btn-secondary" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                        <a class="btn-primary" id="loginLink" href="login.html">Login</a>
+                        <div id="accountArea" class="account-area" style="display:none">
+                            <button class="account-chip" id="accountChip" aria-haspopup="true" aria-expanded="false">
+                                <span class="avatar" id="accountAvatar">👤</span>
+                                <span class="account-name" id="accountName"></span>
+                            </button>
+                            <div class="account-menu" id="accountMenu" role="menu" style="display:none">
+                                <div class="account-menu-item" id="accountDetails" role="menuitem"></div>
+                                <button class="account-menu-item" id="logoutBtn" role="menuitem">Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Controls Section -->
+                <div class="controls-section">
+<div class="filter-container">
+                        <div class="filter-buttons" id="filterButtons">
+                            <button class="filter-btn active" data-category="All">All</button>
+                            <button class="filter-btn" data-category="Repair">🔧 Repair</button>
+                            <button class="filter-btn" data-category="Tutoring">📚 Tutoring</button>
+                            <button class="filter-btn" data-category="Design">🎨 Design</button>
+                            <button class="filter-btn" data-category="Cleaning">🧹 Cleaning</button>
+                            <button class="filter-btn" data-category="Tech">💻 Tech</button>
+                            <button class="filter-btn" data-category="Moving">📦 Moving</button>
+                            <button class="filter-btn" data-category="Gardening">🌱 Gardening</button>
+                            <button class="filter-btn" data-category="Photography">📸 Photography</button>
+                            <button class="filter-btn" data-category="Writing">✍️ Writing</button>
+                            <button class="filter-btn" data-category="Music">🎵 Music</button>
+                            <button class="filter-btn" data-category="Fitness">💪 Fitness</button>
+                        </div>
+                    </div>
+                    <div class="search-container">
+                        <input type="search" id="taskSearch" class="search-input" placeholder="Search tasks...">
+                        <div class="role-and-owner">
+                            <div class="pill-group" id="roleFilter">
+                                <button class="pill active" data-role="">All</button>
+                                <button class="pill" data-role="client">Clients</button>
+                                <button class="pill" data-role="freelancer">Freelancers</button>
+                            </div>
+                            <label class="owner-toggle"><input type="checkbox" id="myTasksOnly"> <span>My tasks</span></label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="postTaskBtn">
+                        <span class="btn-icon">+</span>
+                        <span>Post Task</span>
+                    </button>
+                </div>
+
+                <!-- Top Rated Providers Section -->
+                <section class="top-rated-section">
+                    <h2 class="section-title">⭐ Top Rated Providers</h2>
+                    <div class="top-rated-grid" id="topRatedProviders"></div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section class="tasks-section">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">📋 Available Tasks</h2>
+                            <div class="tabbar" id="taskTabs">
+                                <button class="tab-btn active" data-view="all">All tasks</button>
+                                <button class="tab-btn" data-view="mine">My tasks</button>
+                            </div>
+                        </div>
+                        <select class="sort-select" id="taskSort">
+                            <option value="recent">Most Recent</option>
+                            <option value="budget-high">Highest Budget</option>
+                            <option value="budget-low">Lowest Budget</option>
+                        </select>
+                    </div>
+                    <div class="tasks-grid" id="tasksGrid"></div>
+                    <div class="load-more-wrap"><button id="loadMoreBtn" class="btn-secondary" style="display:none">Load more</button></div>
+                </section>
+
+                <!-- Providers Section -->
+                <section class="providers-section">
+                    <div class="section-header">
+                        <h2 class="section-title">👥 Service Providers</h2>
+                        <select class="sort-select" id="providerSort">
+                            <option value="rating">Highest Rated</option>
+                            <option value="rate-low">Lowest Rate</option>
+                            <option value="rate-high">Highest Rate</option>
+                        </select>
+                    </div>
+                    <div class="providers-grid" id="providersGrid"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Post Task Modal -->
+        <div class="modal" id="postTaskModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Post a New Task</h3>
+                    <button class="close-btn" id="closePostModal">&times;</button>
+                </div>
+                <form id="postTaskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" required placeholder="e.g., Fix leaking kitchen sink">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskCategory">Category *</label>
+                        <select id="taskCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Repair">Repair</option>
+                            <option value="Tutoring">Tutoring</option>
+                            <option value="Design">Design</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Tech">Tech</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description *</label>
+                        <textarea id="taskDescription" required rows="4" placeholder="Describe your task in detail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskBudget">Budget ($) *</label>
+                        <input type="number" id="taskBudget" required min="1" placeholder="e.g., 50">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelPostTask">Cancel</button>
+                        <button type="submit" class="btn-primary">Post Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Provider Profile Modal -->
+        <div class="modal" id="providerModal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3>Provider Profile</h3>
+                    <button class="close-btn" id="closeProviderModal">&times;</button>
+                </div>
+                <div id="providerModalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
